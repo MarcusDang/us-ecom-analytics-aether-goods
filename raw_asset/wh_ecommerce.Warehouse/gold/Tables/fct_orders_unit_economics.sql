@@ -1,0 +1,37 @@
+CREATE TABLE [gold].[fct_orders_unit_economics] (
+    [order_id]                       BIGINT          NULL,
+    [channel_key]                    VARCHAR (20)    NULL,
+    [customer_id]                    BIGINT          NULL,
+    [order_date]                     DATE            NULL,
+    [order_created_at]               DATETIME2 (6)   NULL,
+    [financial_status]               VARCHAR (8000)  NULL,
+    [unique_sku_count]               INT             NULL,
+    [total_units_count]              INT             NULL,
+    [gross_sales_amount]             DECIMAL (38, 4) NULL,
+    [total_discounts_amount]         DECIMAL (38, 4) NULL,
+    [refunds_amount]                 DECIMAL (38, 4) NULL,
+    [net_sales_amount]               DECIMAL (38, 4) NULL,
+    [total_mfg_cost_amount]          DECIMAL (38, 4) NULL,
+    [total_ocean_freight_amount]     DECIMAL (38, 4) NULL,
+    [total_customs_tariff_amount]    DECIMAL (38, 4) NULL,
+    [total_landed_cogs_amount]       DECIMAL (38, 4) NULL,
+    [damaged_scrap_writeoff_amount]  DECIMAL (38, 4) NULL,
+    [total_box_count]                INT             NULL,
+    [is_split_shipment]              BIT             NULL,
+    [is_multi_origin_split]          BIT             NULL,
+    [fulfillment_nodes_list]         VARCHAR (8000)  NULL,
+    [max_billed_zone]                INT             NULL,
+    [gateway]                        VARCHAR (8000)  NULL,
+    [bnpl_processed_volume]          DECIMAL (14, 4) NULL,
+    [warehouse_pick_pack_amount]     DECIMAL (14, 4) NULL,
+    [outbound_freight_amount]        DECIMAL (38, 4) NULL,
+    [payment_processing_fees_amount] DECIMAL (14, 4) NULL,
+    [reverse_logistics_fee_amount]   DECIMAL (38, 4) NULL,
+    [sales_tax_collected_amount]     DECIMAL (14, 4) NULL,
+    [customer_paid_shipping_amount]  DECIMAL (14, 4) NULL,
+    [cm1_product_margin_amount]      DECIMAL (38, 4) NULL,
+    [cm2_fulfillment_margin_amount]  DECIMAL (38, 4) NULL
+);
+
+
+GO
