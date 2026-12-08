@@ -1,0 +1,43 @@
+table dim_channel
+	lineageTag: 5218e527-828e-4a5f-8a5a-50a96c4fa34c
+	sourceLineageTag: [gold].[dim_channel]
+
+	column channel_key
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 8f8ed916-35a4-4a1f-8631-ba090eaa3327
+		sourceLineageTag: channel_key
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: b0024214-507b-402e-9134-025e0d06e67a
+		sourceLineageTag: channel_name
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_model
+		dataType: string
+		sourceProviderType: varchar(30)
+		lineageTag: a493328c-7087-4dc1-9e15-e6689f754359
+		sourceLineageTag: business_model
+		summarizeBy: none
+		sourceColumn: business_model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_channel = entity
+		mode: directLake
+		source
+			entityName: dim_channel
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

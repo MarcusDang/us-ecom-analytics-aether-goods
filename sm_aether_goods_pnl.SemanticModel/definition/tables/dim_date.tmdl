@@ -1,0 +1,115 @@
+table dim_date
+	lineageTag: ccba7b7a-cb79-436c-b10b-75e366eb4f60
+	sourceLineageTag: [gold].[dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 4fbf834a-b914-4396-a1c9-36163f09fa00
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 270ef2f0-5bdf-40f0-b39d-cc20ca1a6f30
+		sourceLineageTag: year_num
+		summarizeBy: sum
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3019bace-40ea-44e9-875e-9e2e2e87ef10
+		sourceLineageTag: quarter_num
+		summarizeBy: sum
+		sourceColumn: quarter_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5be7324c-d9be-4a79-a2ed-a14c1030ae09
+		sourceLineageTag: month_num
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		sourceProviderType: varchar(7)
+		lineageTag: 04a241a0-97aa-4a35-8d47-1e8d326e0f1d
+		sourceLineageTag: year_month
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		sourceProviderType: varchar(15)
+		lineageTag: 32e99d83-b3dc-4c7e-ac11-ea882f1923f3
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: b0485fc9-7b28-4790-b5be-6e270c16ebbf
+		sourceLineageTag: month_start_date
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week_num
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6717a0a9-47d7-48e8-a15a-4fb46e88d682
+		sourceLineageTag: iso_week_num
+		summarizeBy: sum
+		sourceColumn: iso_week_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_q3_2026
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: cff55772-fc8c-43db-8cf0-3ae3b6dd60a6
+		sourceLineageTag: is_q3_2026
+		summarizeBy: none
+		sourceColumn: is_q3_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

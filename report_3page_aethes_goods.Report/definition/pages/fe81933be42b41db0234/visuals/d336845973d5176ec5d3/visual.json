@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d336845973d5176ec5d3",
+  "position": {
+    "x": 1135.4375467464474,
+    "y": 120.62827225130891,
+    "z": 6000,
+    "height": 104.3530291697831,
+    "width": 122.54300673148842,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_pnl_ledger"
+                    }
+                  },
+                  "Property": "Blended MER"
+                }
+              },
+              "queryRef": "fct_pnl_ledger.Blended MER",
+              "nativeQueryRef": "Blended MER"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
