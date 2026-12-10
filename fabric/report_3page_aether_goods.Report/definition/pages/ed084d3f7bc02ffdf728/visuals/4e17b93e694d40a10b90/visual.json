@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4e17b93e694d40a10b90",
+  "position": {
+    "x": 21.7169373549884,
+    "y": 465.24361948955919,
+    "z": 6005,
+    "height": 216.3341067285383,
+    "width": 471.09048723897911,
+    "tabOrder": 6005
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "gateway"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.gateway",
+              "nativeQueryRef": "Payment Gateway",
+              "displayName": "Payment Gateway"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Total DTC Orders"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Total DTC Orders",
+              "nativeQueryRef": "Total DTC Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "DTC CM2 % (Cohort)"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.DTC CM2 % (Cohort)",
+              "nativeQueryRef": "DTC CM2 % (Cohort)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Effective Gateway Fee %"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Effective Gateway Fee %",
+              "nativeQueryRef": "Effective Gateway Fee %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.02320080382398D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_orders_unit_economics.gateway"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65.90719985994755D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_orders_unit_economics.Total DTC Orders"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.21347816077854D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_orders_unit_economics.DTC CM2 % (Cohort)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.61676534454341D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_orders_unit_economics.Effective Gateway Fee %"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

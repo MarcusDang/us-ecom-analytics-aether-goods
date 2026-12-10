@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c92d8aaa0eb4d49cbc30",
+  "position": {
+    "x": 263.84333950233741,
+    "y": 79.559942896455709,
+    "z": 4000,
+    "height": 104.3530291697831,
+    "width": 202.96185489902768,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Split Shipment %"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Split Shipment %",
+              "nativeQueryRef": "Split Shipment %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'belowValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

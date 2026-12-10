@@ -1,0 +1,57 @@
+table dim_pnl_template
+	lineageTag: 2f22ba0c-cf81-4905-89c8-77b36537907c
+	sourceLineageTag: [gold].[dim_pnl_template]
+
+	column display_order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3b0395ec-efce-4913-9318-a12e2d169a0b
+		sourceLineageTag: display_order
+		summarizeBy: sum
+		sourceColumn: display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_label
+		dataType: string
+		sourceProviderType: varchar(60)
+		lineageTag: 450ae155-b7cb-4f3d-b222-838f40432003
+		sourceLineageTag: display_label
+		summarizeBy: none
+		sourceColumn: display_label
+		sortByColumn: display_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_item_key
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 12d3a1ca-bae3-44fe-84c5-2e2e9ef556ec
+		sourceLineageTag: line_item_key
+		summarizeBy: none
+		sourceColumn: line_item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_type
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 09ac24d4-16f6-49ee-bb2d-d517be1994b2
+		sourceLineageTag: row_type
+		summarizeBy: none
+		sourceColumn: row_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_pnl_template = entity
+		mode: directLake
+		source
+			entityName: dim_pnl_template
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

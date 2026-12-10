@@ -1,0 +1,33 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "import_order_lines",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "1da1305a-cbd0-4cc6-9f6b-2c0ea060c68c",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "raw_shopify_order_lines parquet": {
+      "queryId": "6db4f478-ea5e-499f-b1a7-03f84ad3de6e",
+      "queryName": "raw_shopify_order_lines parquet"
+    }
+  },
+  "connections": [
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"3b1bf583-fd07-4053-bc42-53e6cfd5c13f\",\"DatasourceId\":\"dd52bf7a-dc0f-4d2e-ae43-bfb1695f810f\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"3b1bf583-fd07-4053-bc42-53e6cfd5c13f\",\"DatasourceId\":\"4c450e1e-3155-436d-85af-6486f7a255ae\"}"
+    }
+  ]
+}

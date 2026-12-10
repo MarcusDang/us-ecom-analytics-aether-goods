@@ -1,0 +1,535 @@
+table fct_orders_unit_economics
+	lineageTag: 3d39042a-9e09-43d3-bed0-814b492c36db
+	sourceLineageTag: [gold].[fct_orders_unit_economics]
+
+	measure 'ABS (Net)' = ```
+			
+				DIVIDE(SUM(fct_orders_unit_economics[net_sales_amount]), [Total DTC Orders])
+			```
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: 81ac4bd6-0f48-422c-924b-73f95d2c5a20
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Freight / Order' =
+			
+			DIVIDE ( SUM ( fct_orders_unit_economics[outbound_freight_amount] ), [Total DTC Orders] )
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: 7da1f41a-d8d4-4489-9829-3e81490b425a
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BNPL Order Share %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fct_orders_unit_economics ),
+			        fct_orders_unit_economics[gateway] IN { "affirm", "klarna" }
+			    ),
+			    [Total DTC Orders]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: bd802d83-9a81-45bd-bce7-85224fc11d26
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'DTC CM2 % (Cohort)' =
+			
+			DIVIDE (
+			    SUM ( fct_orders_unit_economics[cm2_fulfillment_margin_amount] ),
+			    SUM ( fct_orders_unit_economics[net_sales_amount] )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: 938aef45-2e98-432a-bff9-85e6883ee2d0
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Fulfillment Cost / Order' =
+			
+			DIVIDE (
+			    SUM ( fct_orders_unit_economics[outbound_freight_amount] )
+			        + SUM ( fct_orders_unit_economics[warehouse_pick_pack_amount] ),
+			    [Total DTC Orders]
+			)
+		formatString: " $#,##0.00"
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: cf244ac3-b024-4af1-a530-88b78db8aacf
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Split Shipment %' = ```
+			
+				DIVIDE(
+					CALCULATE(
+						COUNTROWS(fct_orders_unit_economics),
+						fct_orders_unit_economics[is_split_shipment] = TRUE()
+					),
+					[Total DTC Orders]
+				) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: 9489a77d-9a8a-445f-8ba9-d76dc5149248
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Total DTC Orders' = ```
+			
+				COUNTROWS(fct_orders_unit_economics)
+			```
+		formatString: #,0
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: a125d361-1a66-421d-9b32-c570667a28eb
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Zone 7-8 Share %' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( fct_orders_unit_economics ),
+			        fct_orders_unit_economics[max_billed_zone] >= 7
+			    ),
+			    [Total DTC Orders]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03. DTC Operational Drivers
+		lineageTag: 64dbc328-e274-4854-9dec-c3b629e3a84c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Effective Gateway Fee %' =
+			
+			DIVIDE (
+			    SUM ( fct_orders_unit_economics[payment_processing_fees_amount] ),
+			    SUM ( fct_orders_unit_economics[net_sales_amount] )
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 9b4839ec-733d-40bf-ae43-6cd0fcc655e6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f20a594c-a9eb-4595-95d7-c251bb95faab
+		sourceLineageTag: order_id
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(20)
+		lineageTag: 222afc47-9a55-4b8f-a208-8386a4064b0a
+		sourceLineageTag: channel_key
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: be5b8fbf-70c3-4319-b9fd-9e39d6d11c52
+		sourceLineageTag: customer_id
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 722a8c94-61b4-48ee-9555-35758a5b28cd
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 29ef7e93-206d-4205-b5a7-f18d226d9491
+		sourceLineageTag: order_created_at
+		summarizeBy: none
+		sourceColumn: order_created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7eae5447-bfeb-491d-aba1-55f0d0e8ca11
+		sourceLineageTag: financial_status
+		summarizeBy: none
+		sourceColumn: financial_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_sku_count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1264304d-d066-44eb-b419-0697ba6a7938
+		sourceLineageTag: unique_sku_count
+		summarizeBy: sum
+		sourceColumn: unique_sku_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units_count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 81cb9337-d89f-4ee0-aa30-8856f0321401
+		sourceLineageTag: total_units_count
+		summarizeBy: sum
+		sourceColumn: total_units_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: d40b2144-3773-4128-9ce2-1b07f6901c53
+		sourceLineageTag: gross_sales_amount
+		summarizeBy: sum
+		sourceColumn: gross_sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_discounts_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 0a44f83e-8e41-482f-81a4-529e297eaa34
+		sourceLineageTag: total_discounts_amount
+		summarizeBy: sum
+		sourceColumn: total_discounts_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunds_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 38666671-08d6-4e5b-9698-43ff7d4c4c02
+		sourceLineageTag: refunds_amount
+		summarizeBy: sum
+		sourceColumn: refunds_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 78ddfa58-bc4b-487d-8c51-d739bdeb2427
+		sourceLineageTag: net_sales_amount
+		summarizeBy: sum
+		sourceColumn: net_sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_mfg_cost_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: a525d538-d959-443b-854b-aa637640a6b3
+		sourceLineageTag: total_mfg_cost_amount
+		summarizeBy: sum
+		sourceColumn: total_mfg_cost_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_ocean_freight_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: e7066bcd-cc84-407d-8d92-3a6f4eb51cc5
+		sourceLineageTag: total_ocean_freight_amount
+		summarizeBy: sum
+		sourceColumn: total_ocean_freight_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_customs_tariff_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 66a37816-697d-476f-9780-3fface8f9380
+		sourceLineageTag: total_customs_tariff_amount
+		summarizeBy: sum
+		sourceColumn: total_customs_tariff_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_landed_cogs_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 7bd3652e-25b9-46b1-af4c-7eb9d63a5ed3
+		sourceLineageTag: total_landed_cogs_amount
+		summarizeBy: sum
+		sourceColumn: total_landed_cogs_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column damaged_scrap_writeoff_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 49754c6d-b984-411e-a52d-f9768a96b90a
+		sourceLineageTag: damaged_scrap_writeoff_amount
+		summarizeBy: sum
+		sourceColumn: damaged_scrap_writeoff_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_box_count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 85a8e189-055c-4c0e-871f-03d2d00ec858
+		sourceLineageTag: total_box_count
+		summarizeBy: sum
+		sourceColumn: total_box_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_split_shipment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 3426db5a-1ce1-4953-b776-f62137084511
+		sourceLineageTag: is_split_shipment
+		summarizeBy: none
+		sourceColumn: is_split_shipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_multi_origin_split
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: b86a84ef-1cdd-411f-a084-ea260ae20e2c
+		sourceLineageTag: is_multi_origin_split
+		summarizeBy: none
+		sourceColumn: is_multi_origin_split
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfillment_nodes_list
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0aba71ac-d02b-4667-bed6-c18cd0258857
+		sourceLineageTag: fulfillment_nodes_list
+		summarizeBy: none
+		sourceColumn: fulfillment_nodes_list
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_billed_zone
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9eebd9f7-046e-4d81-a6c2-265d8ba4812a
+		sourceLineageTag: max_billed_zone
+		summarizeBy: sum
+		sourceColumn: max_billed_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column gateway
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97c3f34e-e4c9-44c9-9d86-167a31957b4e
+		sourceLineageTag: gateway
+		summarizeBy: none
+		sourceColumn: gateway
+
+		annotation SummarizationSetBy = Automatic
+
+	column bnpl_processed_volume
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 4)
+		lineageTag: eeaa84f1-fd9b-4abc-a9c0-6532f90cdb77
+		sourceLineageTag: bnpl_processed_volume
+		summarizeBy: sum
+		sourceColumn: bnpl_processed_volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column warehouse_pick_pack_amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 4)
+		lineageTag: 8a5a0c6b-d961-42d1-b920-5132ed0243a3
+		sourceLineageTag: warehouse_pick_pack_amount
+		summarizeBy: sum
+		sourceColumn: warehouse_pick_pack_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column outbound_freight_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 1622640e-cb8f-4e77-82e6-24bc9866ba05
+		sourceLineageTag: outbound_freight_amount
+		summarizeBy: sum
+		sourceColumn: outbound_freight_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_processing_fees_amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 4)
+		lineageTag: 6bad9409-65a3-4556-8eaf-6d8f6aa6d6be
+		sourceLineageTag: payment_processing_fees_amount
+		summarizeBy: sum
+		sourceColumn: payment_processing_fees_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column reverse_logistics_fee_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 6ac0ec5d-5673-4818-921f-85b73a64e085
+		sourceLineageTag: reverse_logistics_fee_amount
+		summarizeBy: sum
+		sourceColumn: reverse_logistics_fee_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_tax_collected_amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 4)
+		lineageTag: d284e78a-1a35-4f0e-8a5c-85aac08a6d29
+		sourceLineageTag: sales_tax_collected_amount
+		summarizeBy: sum
+		sourceColumn: sales_tax_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column customer_paid_shipping_amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 4)
+		lineageTag: 7129fb45-75f9-4030-92de-ba56cd64b6e6
+		sourceLineageTag: customer_paid_shipping_amount
+		summarizeBy: sum
+		sourceColumn: customer_paid_shipping_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column cm1_product_margin_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: b1912b70-c250-4b91-82df-ca4112b439f5
+		sourceLineageTag: cm1_product_margin_amount
+		summarizeBy: sum
+		sourceColumn: cm1_product_margin_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cm2_fulfillment_margin_amount
+		dataType: double
+		sourceProviderType: decimal(38, 4)
+		lineageTag: 605bfd1d-33e5-4203-b83c-1d876134fa52
+		sourceLineageTag: cm2_fulfillment_margin_amount
+		summarizeBy: sum
+		sourceColumn: cm2_fulfillment_margin_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_orders_unit_economics = entity
+		mode: directLake
+		source
+			entityName: fct_orders_unit_economics
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

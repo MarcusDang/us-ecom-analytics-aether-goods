@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d32b7d8c94c28bdf7362",
+  "position": {
+    "x": 506.26922955191714,
+    "y": 79.559942896455709,
+    "z": 5000,
+    "height": 104.3530291697831,
+    "width": 202.96185489902768,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Zone 7-8 Share %"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Zone 7-8 Share %",
+              "nativeQueryRef": "Zone 7-8 Share %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'belowValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

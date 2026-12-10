@@ -1,0 +1,1366 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "Parquet",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "c78a9ab6-bbad-a47f-4e40-98751a91345d",
+          "rootFolder": "Files"
+        }
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "e54157f2-df5d-a71a-4783-68d334c9389e",
+          "endPoint": "ns2x5y5ltndupe2fvf5pekkcmm-wdropgiwm2yetmsyfqhnqc7uwm.datawarehouse.fabric.microsoft.com"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "f931b4a7-aa88-42c3-bf8f-4e5aa346543e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_3pl_shipments.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_3pl_shipments"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "shipment_id",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "shipment_id",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "order_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "origin_warehouse_code",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "origin_warehouse_code",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "destination_postal_code",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "destination_postal_code",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "carrier_service_tier",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "carrier_service_tier",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "actual_scale_weight_lbs",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "actual_scale_weight_lbs",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 10
+              }
+            },
+            {
+              "source": {
+                "name": "package_length_in",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "package_length_in",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 10
+              }
+            },
+            {
+              "source": {
+                "name": "package_width_in",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "package_width_in",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 10
+              }
+            },
+            {
+              "source": {
+                "name": "package_height_in",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "package_height_in",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 10
+              }
+            },
+            {
+              "source": {
+                "name": "dimensional_weight_lbs",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "dimensional_weight_lbs",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 10
+              }
+            },
+            {
+              "source": {
+                "name": "billed_zone",
+                "type": "Int32",
+                "physicalType": "INT_32"
+              },
+              "destination": {
+                "name": "billed_zone",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "base_freight_charge",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "base_freight_charge",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "fuel_surcharge",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "fuel_surcharge",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "residential_surcharge",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "residential_surcharge",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "peak_surcharge",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "peak_surcharge",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "pick_pack_fee",
+                "type": "Decimal",
+                "physicalType": "DECIMAL"
+              },
+              "destination": {
+                "name": "pick_pack_fee",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "shipped_at",
+                "type": "DateTime",
+                "physicalType": "TIMESTAMP_MICROS"
+              },
+              "destination": {
+                "name": "shipped_at",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "05c08781-5c71-46c7-b4e9-8dcb3d19206f",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_shopify_transactions.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_shopify_transactions"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "transaction_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "transaction_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "order_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "parent_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "parent_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "gateway",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "gateway",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "kind",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "kind",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "status",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "status",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "amount",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "amount",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "fee",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "fee",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "97316c2e-ba41-494c-8d8d-989e90f58306",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_shopify_refunds.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_shopify_refunds"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "refund_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "refund_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "order_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "refund_date",
+                "type": "DateTime",
+                "physicalType": "TIMESTAMP_MICROS"
+              },
+              "destination": {
+                "name": "refund_date",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "98a2636a-37aa-40d6-8b06-9cb47020c4ce",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_shopify_orders.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_shopify_orders"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "order_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "customer_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "customer_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "created_at",
+                "type": "DateTime",
+                "physicalType": "TIMESTAMP_MICROS"
+              },
+              "destination": {
+                "name": "created_at",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "updated_at",
+                "type": "DateTime",
+                "physicalType": "TIMESTAMP_MICROS"
+              },
+              "destination": {
+                "name": "updated_at",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "financial_status",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "financial_status",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "subtotal_price",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "subtotal_price",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "total_discounts",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "total_discounts",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "total_tax",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "total_tax",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "total_shipping",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "total_shipping",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "total_price",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "total_price",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "shipping_address_state",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "shipping_address_state",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "shipping_address_zip",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "shipping_address_zip",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "test",
+                "type": "Boolean",
+                "physicalType": "BOOLEAN"
+              },
+              "destination": {
+                "name": "test",
+                "physicalType": "bit"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "12dd8661-d8eb-4ae1-a67e-c05ef6ded79d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_shopify_order_lines.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_shopify_order_lines"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "order_line_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_line_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "order_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "product_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "product_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "variant_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "variant_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "sku",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "sku",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "quantity",
+                "type": "Int32",
+                "physicalType": "INT_32"
+              },
+              "destination": {
+                "name": "quantity",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "price",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "price",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "total_discount",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "total_discount",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "properties",
+                "type": "String",
+                "physicalType": "JSON"
+              },
+              "destination": {
+                "name": "properties",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "abe2a081-d191-401b-8acb-a510f9ca9c31",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_amazon_financial_service_fees.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_amazon_financial_service_fees"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "service_fee_id",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "service_fee_id",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "settlement_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "settlement_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "fee_type",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "fee_type",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "posted_date",
+                "type": "Date",
+                "physicalType": "DATE"
+              },
+              "destination": {
+                "name": "posted_date",
+                "physicalType": "date"
+              }
+            },
+            {
+              "source": {
+                "name": "amount",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "amount",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "c3964972-cead-40e0-85f2-a7f7b6b82112",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_erp_product_landed_cogs_history.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_erp_product_landed_cogs_history"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "cogs_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "cogs_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "sku",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "sku",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "unit_mfg_cost",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "unit_mfg_cost",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "unit_ocean_freight",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "unit_ocean_freight",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "unit_customs_tariff",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "unit_customs_tariff",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "landed_unit_cost",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "landed_unit_cost",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "effective_start_date",
+                "type": "Date",
+                "physicalType": "DATE"
+              },
+              "destination": {
+                "name": "effective_start_date",
+                "physicalType": "date"
+              }
+            },
+            {
+              "source": {
+                "name": "effective_end_date",
+                "type": "Date",
+                "physicalType": "DATE"
+              },
+              "destination": {
+                "name": "effective_end_date",
+                "physicalType": "date"
+              }
+            },
+            {
+              "source": {
+                "name": "is_current",
+                "type": "Boolean",
+                "physicalType": "BOOLEAN"
+              },
+              "destination": {
+                "name": "is_current",
+                "physicalType": "bit"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b0fc51d8-2765-435b-af27-81d2671c89d6",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_shopify_order_line_refunds.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_shopify_order_line_refunds"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "order_line_refund_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_line_refund_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "refund_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "refund_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "order_line_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "order_line_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "quantity",
+                "type": "Int32",
+                "physicalType": "INT_32"
+              },
+              "destination": {
+                "name": "quantity",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "subtotal",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "subtotal",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            },
+            {
+              "source": {
+                "name": "restock_type",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "restock_type",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "6c9f58d9-9c75-445b-aa83-5a3e4d140234",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "raw_amazon_settlement_events.parquet"
+            },
+            "compressionCodec": "snappy"
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "raw",
+            "table": "raw_amazon_settlement_events"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "event_id",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "event_id",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "settlement_id",
+                "type": "Int64",
+                "physicalType": "INT_64"
+              },
+              "destination": {
+                "name": "settlement_id",
+                "physicalType": "bigint"
+              }
+            },
+            {
+              "source": {
+                "name": "amazon_order_id",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "amazon_order_id",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "posted_date_time",
+                "type": "DateTime",
+                "physicalType": "TIMESTAMP_MICROS"
+              },
+              "destination": {
+                "name": "posted_date_time",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "transaction_type",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "transaction_type",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "amount_type",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "amount_type",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "amount_description",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "amount_description",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "sku",
+                "type": "String",
+                "physicalType": "STRING"
+              },
+              "destination": {
+                "name": "sku",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "quantity",
+                "type": "Int32",
+                "physicalType": "INT_32"
+              },
+              "destination": {
+                "name": "quantity",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "amount",
+                "type": "Decimal",
+                "physicalType": "DECIMAL",
+                "scale": 2,
+                "precision": 12
+              },
+              "destination": {
+                "name": "amount",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 12
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "report_3page_aether_goods"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1cd36abc-e518-ac36-4a87-23eec458a402"
+  }
+}

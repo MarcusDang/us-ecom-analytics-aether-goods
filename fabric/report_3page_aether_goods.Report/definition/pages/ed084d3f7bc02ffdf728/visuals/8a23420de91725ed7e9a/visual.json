@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8a23420de91725ed7e9a",
+  "position": {
+    "x": 506.17169373549888,
+    "y": 197.95823665893272,
+    "z": 6004,
+    "height": 483.61948955916472,
+    "width": 717.49419953596293,
+    "tabOrder": 6004
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "iso_week_num"
+                }
+              },
+              "queryRef": "dim_date.iso_week_num",
+              "nativeQueryRef": "ISO Week",
+              "active": true,
+              "displayName": "ISO Week"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Avg Freight / Order"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Avg Freight / Order",
+              "nativeQueryRef": "Avg Freight / Order"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Split Shipment %"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Split Shipment %",
+              "nativeQueryRef": "Split Shipment %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_orders_unit_economics"
+                    }
+                  },
+                  "Property": "Zone 7-8 Share %"
+                }
+              },
+              "queryRef": "fct_orders_unit_economics.Zone 7-8 Share %",
+              "nativeQueryRef": "Zone 7-8 Share %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fct_orders_unit_economics"
+                  }
+                },
+                "Property": "Avg Freight / Order"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_orders_unit_economics.Avg Freight / Order"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Freight / Order Change'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
