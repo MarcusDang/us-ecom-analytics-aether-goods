@@ -95,6 +95,52 @@ BEGIN
         ) AS t(entry_date, channel_key, pnl_tier, line_item, sort_order, amount, assumption_note);
 
         -- =========================================================
+        -- 4B. DIM_PNL_TEMPLATE (Traditional P&L Matrix Layout)
+        -- =========================================================
+        DROP TABLE IF EXISTS gold.dim_pnl_template;
+
+        CREATE TABLE gold.dim_pnl_template AS
+        SELECT
+            CAST(display_order AS INT)              AS display_order,
+            CAST(display_label AS VARCHAR(60))      AS display_label,
+            CAST(line_item_key AS VARCHAR(50))      AS line_item_key,
+            CAST(row_type AS VARCHAR(10))           AS row_type
+        FROM (VALUES
+            -- 1. Top-line -> Net Sales
+            (10, 'Gross Sales',                         'Gross Sales',                       'DETAIL'),
+            (11, '  (-) Discounts & Promos',            'Discounts & Promos',                'DETAIL'),
+            (12, '  (-) Refunds & Returns',             'Refunds & Returns',                 'DETAIL'),
+            (19, 'Net Sales',                           'SUBTOTAL_NET_SALES',                'SUBTOTAL'),
+
+            -- 2. COGS -> CM1
+            (20, '  (-) Landed COGS',                   'Landed COGS',                       'DETAIL'),
+            (21, '  (-) Damaged Return Scrap Write-Off','Damaged Return Scrap Write-Off',    'DETAIL'),
+            (29, 'CM1 (Product Margin)',                'SUBTOTAL_CM1',                      'SUBTOTAL'),
+
+            -- 3. Fulfillment & Gateway -> CM2
+            (30, '  (-) Warehouse Pick & Pack',         'Warehouse Pick & Pack',             'DETAIL'),
+            (31, '  (-) Outbound Freight',              'Outbound Freight',                  'DETAIL'),
+            (32, '  (-) Payment Gateway Fees',          'Payment Gateway Fees',              'DETAIL'),
+            (33, '  (-) Reverse Logistics Fees',        'Reverse Logistics Inspection Fees', 'DETAIL'),
+            (34, '  (-) Marketplace Referral Fees',     'Marketplace Referral Fees',         'DETAIL'),
+            (35, '  (+) Referral Fee Refund',           'Marketplace Referral Fee Refund',   'DETAIL'),
+            (36, '  (-) FBA Outbound Fulfillment Fees', 'FBA Outbound Fulfillment Fees',     'DETAIL'),
+            (39, 'CM2 (Fulfillment Margin)',            'SUBTOTAL_CM2',                      'SUBTOTAL'),
+
+            -- 4. Marketing -> CM3
+            (40, '  (-) Marketing Ad Spend',            'Marketing Ad Spend',                'DETAIL'),
+            (49, 'CM3 (Marketing Margin)',              'SUBTOTAL_CM3',                      'SUBTOTAL'),
+
+            -- 5. Overhead & FBA Account Fees -> EBITDA
+            (50, '  (-) Fixed Overhead (G&A)',          'Fixed Overhead (G&A)',              'DETAIL'),
+            (51, '  (-) FBA Storage Fees',              'FBA Storage Fees',                  'DETAIL'),
+            (52, '  (-) FBA Aged Inventory Surcharge',  'FBA Aged Inventory Surcharge',      'DETAIL'),
+            (53, '  (-) FBA Inbound Placement Fees',    'FBA Inbound Placement Fees',        'DETAIL'),
+            (54, '  (-) FBA Low Inventory Level Fees',  'FBA Low Inventory Level Fees',      'DETAIL'),
+            (59, 'EBITDA',                              'SUBTOTAL_EBITDA',                   'SUBTOTAL')
+        ) AS t(display_order, display_label, line_item_key, row_type);
+
+        -- =========================================================
         -- 5. FCT_ORDERS_UNIT_ECONOMICS (Shopify DTC - Order Grain)
         -- =========================================================
         DROP TABLE IF EXISTS gold.fct_orders_unit_economics;
