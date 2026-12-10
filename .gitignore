@@ -1,4 +1,5 @@
 *.parquet
+!raw/*.parquet
 *.csv
 .env
 __pycache__/
