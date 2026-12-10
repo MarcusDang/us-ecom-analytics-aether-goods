@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo_aether_goods.png" alt="Aether Goods Logo" width="140" />
+  <img src="assets/Aether_logo.jpeg" alt="Aether Goods Logo" width="140" />
   <h1>Aether Goods — Omnichannel E-Commerce P&L & Margin Diagnostic Platform</h1>
   <p>
     <strong>End-to-End 5-Tier Managerial P&amp;L, Direct Lake Semantic Modeling &amp; Operational Unit Economics</strong>
