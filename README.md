@@ -5,7 +5,7 @@
     <strong>End-to-End 5-Tier Managerial P&amp;L, Direct Lake Semantic Modeling &amp; Operational Unit Economics</strong>
   </p>
   <p>
-    <a href="README.md"><strong>English</strong></a> · <a href="README.vi.md">Tiếng Việt</a>
+    <a href="README.md"><strong>English</strong></a> · <a href="README_vi.md">Tiếng Việt</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Microsoft%20Fabric-Completed-0078D4?style=flat-square&logo=microsoft" alt="Microsoft Fabric" />
